@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Ramya ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to top, #ffccd5, #ffe6f0);
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 35px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: none;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #999;
+      color: white;
+      position: relative;
+    }
+
+    #catImg {
+      display: none;
+      margin-top: 20px;
+      width: 250px;
+      border-radius: 15px;
+    }
+
+    #finalMsg {
+      display: none;
+      font-size: 22px;
+      color: #ff1a4d;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: red;
+      animation: float 5s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    iframe {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hey Ramya… ❤️</h1>
+  <p>I made this just for you 🥺</p>
+
+  <h1>Will you kiss me? 💋</h1>
+
+  <button id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+  <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+
+  <img id="catImg" src="https://media.tenor.com/0AVbKGY_MxMAAAAC/cat-kiss.gif">
+
+  <div id="finalMsg">Ramya… you’re mine forever ❤️💍</div>
+
+  <!-- YouTube Music -->
+  <iframe id="music" width="0" height="0"
+    src="https://www.youtube.com/embed/nyuo9-OjNNg?autoplay=1&loop=1&playlist=nyuo9-OjNNg">
+  </iframe>
+
+  <script>
+    let texts = [
+      "Are you sure? 😏",
+      "Think again 😂",
+      "Wrong answer 👀",
+      "Don’t do this 😭",
+      "Last chance 😜",
+      "You can’t escape 😈"
+    ];
+
+    function yesClicked() {
+      alert("I knew it Ramya! 😍❤️");
+      document.getElementById("catImg").style.display = "block";
+      document.getElementById("finalMsg").style.display = "block";
+      document.getElementById("music").style.display = "block";
+    }
+
+    function moveButton() {
+      var btn = document.getElementById("noBtn");
+
+      var x = Math.random() * (window.innerWidth - 100);
+      var y = Math.random() * (window.innerHeight - 50);
+
+      btn.style.position = "absolute";
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+
+      let randomText = texts[Math.floor(Math.random() * texts.length)];
+      btn.innerHTML = randomText;
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      let heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }, 300);
+  </script>
+
+</body>
+</html>
